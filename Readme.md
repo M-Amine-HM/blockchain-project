@@ -3,6 +3,24 @@
 Mini blockchain built in Python to understand block structure, hashing, and
 integrity verification, with an interactive web interface made with Streamlit.
 
+## Screenshots
+
+### Creating the blockchain
+
+![Creating the blockchain with several users](demo/01_creation.png)
+
+### Verifying the blockchain
+
+![Verifying a blockchain with Streamlit](demo/03_valid.png)
+
+### Detecting an invalid blockchain after data modification
+
+![Detecting an invalid blockchain after data modification](demo/04_invalid.png)
+
+### Lab interface
+
+![Lab interface for the blockchain exercise](demo/05_lab_interface.png)
+
 ## What we did
 
 A blockchain is a list of blocks. Each block stores its data and the hash
@@ -20,9 +38,9 @@ the chain and is detected.
   again to see that the attack is detected.
 
 **Part 4: Streamlit interfaces**
-- `BlockchainApp.py`: the interface from the lab sheet (add a block, view
+- `Blockchainapp.py`: the interface from the lab sheet (add a block, view
   the blocks, verify integrity).
-- `BlockchainUsersApp.py`: extended version. Choose the number of users,
+- `Blockchainusersapp.py`: extended version. Choose the number of users,
   enter name, age, ID number and a Oui/Non choice for each, then create the
   chain (one block per user). Verify it, modify some data, and verify again to
   see that the chain becomes invalid.
@@ -32,8 +50,8 @@ the chain and is detected.
 | File | Purpose |
 |---|---|
 | `SimpleBlockchain.py` | Block and Blockchain classes, plus test and attack simulation |
-| `BlockchainApp.py` | Streamlit interface from the lab sheet |
-| `BlockchainUsersApp.py` | Streamlit interface with user data, verification, and modification |
+| `Blockchainapp.py` | Streamlit interface from the lab sheet |
+| `Blockchainusersapp.py` | Streamlit interface with user data, verification, and modification |
 | `requirements.txt` | Python dependency (Streamlit) |
 
 ## How to run
@@ -69,11 +87,11 @@ attack and prints "The blockchain is not valid."
 
 Lab interface:
 ```
-streamlit run BlockchainApp.py
+streamlit run Blockchainapp.py
 ```
 Users interface:
 ```
-streamlit run BlockchainUsersApp.py
+streamlit run Blockchainusersapp.py
 ```
 Streamlit opens the app in your browser (usually http://localhost:8501).
 
