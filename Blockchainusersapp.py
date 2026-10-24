@@ -2,6 +2,7 @@ import io
 from contextlib import redirect_stdout
 from datetime import datetime
 
+import pandas as pd  # installed together with Streamlit
 import streamlit as st
 
 from SimpleBlockchain import Blockchain  # our blockchain from Parts 1 to 3
@@ -116,9 +117,29 @@ for block in blockchain.chain:
         st.code(block.hash, language=None)
 
 # ---------------------------------------------------------------
-# 3. Verify the integrity
+# 3. Results: number of "Oui" and "Non"
 # ---------------------------------------------------------------
-st.header("🧩 3. Vérification de l'intégrité")
+st.header("📊 3. Résultats : Oui / Non")
+# skip the genesis block
+user_blocks = blockchain.chain[1:]
+yes_count = sum(1 for b in user_blocks if b.data["Choix"] == "Oui")
+no_count = sum(1 for b in user_blocks if b.data["Choix"] == "Non")
+total = len(user_blocks)
+
+col_yes, col_no, col_total = st.columns(3)
+col_yes.metric("Oui", yes_count, f"{yes_count / total:.0%}", delta_color="off")
+col_no.metric("Non", no_count, f"{no_count / total:.0%}", delta_color="off")
+col_total.metric("Total", total)
+
+chart_data = pd.DataFrame(
+    {"Nombre": [yes_count, no_count]}, index=["Oui", "Non"])
+st.bar_chart(chart_data, y="Nombre",
+             y_label="Nombre d'utilisateurs", x_label="Choix")
+
+# ---------------------------------------------------------------
+# 4. Verify the integrity
+# ---------------------------------------------------------------
+st.header("🧩 4. Vérification de l'intégrité")
 if st.button("Vérifier la validité de la blockchain"):
     output = io.StringIO()
     # capture the message printed by is_chain_valid()
@@ -136,9 +157,9 @@ if st.session_state.verif is not None:
             st.code(details, language=None)
 
 # ---------------------------------------------------------------
-# 4. Update some data (simulates an attack)
+# 5. Update some data (simulates an attack)
 # ---------------------------------------------------------------
-st.header("✏️ 4. Modifier des données")
+st.header("✏️ 5. Modifier des données")
 st.caption(
     "La donnée est modifiée sans recalculer le hash du bloc, "
     "comme dans l'attaque du TP. Vérifiez ensuite la blockchain."
