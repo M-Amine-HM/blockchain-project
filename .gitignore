@@ -20,3 +20,10 @@ Thumbs.db
 
 # Logs
 *.log
+logs/
+
+# Lab 5: generated RSA keys (private keys must never be published)
+lab5/cles/*.pem
+
+# Submission: keep the zips, not the unzipped copies of the lab folders
+submission/*/

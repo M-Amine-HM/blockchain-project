@@ -1,0 +1,13 @@
+Objective: improve your own Lab 4 project (decentralized blockchain on a local network) by adding confidentiality through encryption.
+
+1) Study the two provided examples:
+- etape2_symetrique.py: symmetric encryption (a single secret key to encrypt and decrypt) and the key exchange problem;
+- etape3_asymetrique.py: RSA asymmetric encryption (public key to encrypt, private key to decrypt) and digital signatures.
+
+2) Apply these techniques to your Lab 4 project:
+- identify the sensitive data in your application (data that must not be readable by everyone in the blocks);
+- encrypt this data before adding it to the blockchain, and justify your choice (symmetric, asymmetric or both);
+- each node/user has its own RSA key pair and signs its transactions; the other nodes verify the signature before validating the block;
+- show that only the authorized recipient (holder of the private key or of the secret key) can decrypt the data.
+
+3) Deliverables: your modified code and a report explaining the protected data, the chosen method and the changes made, with screenshots showing encrypted data in a block, its decryption by the authorized person, a failed decryption with a wrong key, a verified signature and a rejected signature.

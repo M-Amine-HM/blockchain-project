@@ -1,3 +1,15 @@
+# Blockchain labs
+
+| Lab | Topic | Folder |
+|---|---|---|
+| 1 | Simple blockchain + Streamlit | this folder (described below) |
+| 2 | Proof of Work, difficulty | [lab2/](lab2/README.md) |
+| 3 | Distributed blockchain with threads | [lab3/](lab3/README.md) |
+| 4 | Distributed blockchain over HTTP (Flask) | [lab4/](lab4/README.md) |
+| 5 | Encryption and signatures | [lab5/](lab5/README.md) |
+
+Install everything with `pip install -r requirements.txt` in each lab folder.
+
 # Lab 1: Private Blockchain with Python and Streamlit
 
 Mini blockchain built in Python to understand block structure, hashing, and

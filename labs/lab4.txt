@@ -1,0 +1,21 @@
+In Lab 3, we simulated a distributed blockchain network using several Python threads on a single machine. Although this model correctly illustrates the principle of competition between nodes and Proof of Work (PoW), it does not reflect the reality of a decentralized network, where each node is an independent process, potentially running on a different machine.
+
+
+In this lab, you will turn this simulation into a real distributed system: each node will be an independent Flask web server, communicating with the others through HTTP REST calls. The network can span several ports on the same machine or several computers connected on a local network.
+
+1.1 Reminder: Lab 3 Architecture (Threads)
+In Lab 3, the "distribution" was simulated:
+• All nodes lived in the same Python process.
+• Communication went through shared in-memory objects.
+• Stopping the mining relied on a shared threading.Event.
+• No real network communication took place.
+
+1.2 Target Architecture (Flask / HTTP)
+Component: Lab 3 (Threads) → Lab 4 (Flask + HTTP)
+• Node: Python thread → Flask server (independent process)
+• Communication: shared memory → HTTP REST requests
+• Stopping the mining: threading.Event → /bloc_recu endpoint
+• Scope: same machine, same process → several machines / ports
+• Consensus: shared blockchain object → longest chain rule
+
+*Flask is a lightweight Python web micro-framework. It lets you create HTTP endpoints in just a few lines of code, which makes it an ideal choice for quickly prototyping REST APIs between blockchain nodes.
