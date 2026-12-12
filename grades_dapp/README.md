@@ -112,7 +112,9 @@ The "Security tests" panel at the bottom of each page contains the tests.
 1. **Confidentiality.** On the Teacher page, publish *Sami, Blockchain, 14*. Then open the same record on:
    - the Registrar page: it shows 14/20;
    - Sami's page: it shows 14/20;
-   - Mohamed ElAmine's page and the Dean's page: it shows "not authorized" and only the ciphertext.
+   - Mohamed ElAmine's page: Sami's grade does not appear in his grades; his copy of the blockchain
+     shows only "encrypted record (not for me)" and the ciphertext (a student sees nothing of the others);
+   - the Dean's page: Sami / Blockchain is listed, but the value shows "not authorized".
 2. **Integrity.**
    - On the Registrar page, use "Modify my copy" to change Sami's grade value to 20/20. The page shows the INTEGRITY ALERT and the block in red.
    - Click "Send my copy to the other nodes": every node answers REJECTED.

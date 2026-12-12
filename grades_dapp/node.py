@@ -155,8 +155,11 @@ class Node:
         if status == "rejected":
             self.event("alert", f"REFUSED a grade received from {source}: {reason}")
         elif status == "added":
-            self.event("ok", f"new grade from {source}: {name_of(tx['student'])} / {tx['course']} "
-                             f"(signature of {name_of(tx['author'])} OK, value encrypted)")
+            if self.role == "student" and tx["student"] != self.actor:   # a student sees nothing of the others
+                self.event("ok", f"new encrypted grade received (not for me, signature OK)")
+            else:
+                self.event("ok", f"new grade from {source}: {name_of(tx['student'])} / {tx['course']} "
+                                 f"(signature of {name_of(tx['author'])} OK, value encrypted)")
             self.changed()
             self.work.set()
             self.gossip("/transaction", {"transaction": tx, "sender": self.actor})
@@ -323,7 +326,8 @@ class Node:
             if not found:
                 return "error", "grade not found"
             block, tx = found[0]
-            before = f"{name_of(tx['student'])} / {tx['course']}"
+            before = ("(encrypted record)" if self.role == "student" and tx["student"] != self.actor
+                      else f"{name_of(tx['student'])} / {tx['course']}")
             if field == "student":
                 tx["student"] = value
             elif field == "course":

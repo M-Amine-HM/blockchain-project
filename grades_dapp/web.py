@@ -81,12 +81,8 @@ then sent to every node. A student can only have one grade per course.</p></sect
 <section class="card"><h2>Grades I published</h2>{grade_table(node, mine, "No grade published yet.")}</section>"""
     if role == "student":
         mine = [(b, t) for b, t in grades if t["student"] == actor]
-        others = [(b, t) for b, t in grades if t["student"] != actor]
         return f"""
-<section class="card"><h2>My grades</h2>{grade_table(node, mine, "No grade published for you yet.")}</section>
-<section class="card"><h2>Other grades stored in my copy of the blockchain</h2>
-<p class="muted">They are in the blockchain of this node, but encrypted for other people.</p>
-{grade_table(node, others, "No other grade.")}</section>"""
+<section class="card"><h2>My grades</h2>{grade_table(node, mine, "No grade published for you yet.")}</section>"""
     if role == "registrar":
         return f"""<section class="card"><h2>All the grades</h2>
 {grade_table(node, grades, "No grade published yet.")}</section>"""
@@ -95,12 +91,23 @@ then sent to every node. A student can only have one grade per course.</p></sect
 {grade_table(node, grades, "No grade published yet.")}</section>"""
 
 
+def hidden_from(node, tx):
+    """A student does not see anything about the grades of other students."""
+    return node.role == "student" and tx.get("student") != node.actor
+
+
+def describe(node, tx):
+    if hidden_from(node, tx):
+        return f'<span class="locked">&#128274; encrypted record (not for me)</span> &middot; {cipher(tx)}'
+    return (f"{e(name_of(tx.get('author')))} &rarr; {e(name_of(tx.get('student')))} &middot; {e(tx.get('course'))} "
+            f"&middot; {cipher(tx)} &middot; signed")
+
+
 def explorer(node, blocks, report):
     rows = []
     for block, reason in zip(blocks, report):
-        content = "<br>".join(
-            f"{e(name_of(t.get('author')))} &rarr; {e(name_of(t.get('student')))} &middot; {e(t.get('course'))} "
-            f"&middot; {cipher(t)} &middot; signed" for t in block.transactions) or '<span class="muted">genesis</span>'
+        content = ("<br>".join(describe(node, t) for t in block.transactions)
+                   or '<span class="muted">genesis</span>')
         status = (f'<span class="ok">&#10004; valid</span>' if reason is None
                   else f'<span class="bad">&#10008; {e(reason)}</span>')
         rows.append(
@@ -114,8 +121,9 @@ def explorer(node, blocks, report):
 
 def tests_section(node, grades):
     options = "".join(
-        f'<option value="{t["id"]}">block {b.index} &middot; {e(name_of(t["student"]))} &middot; '
-        f'{e(t["course"])}</option>' for b, t in grades)
+        f'<option value="{t["id"]}">block {b.index} &middot; '
+        + ("encrypted record" if hidden_from(node, t) else f'{e(name_of(t["student"]))} &middot; {e(t["course"])}')
+        + "</option>" for b, t in grades)
     tamper = (f"""
 <form method="post" action="/ui/tamper" class="row">
   <label>Grade record<select name="tx">{options}</select></label>
