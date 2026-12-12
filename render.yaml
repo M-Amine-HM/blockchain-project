@@ -1,0 +1,100 @@
+# Render Blueprint: deploys the grades DApp as 5 web services, one node per actor.
+# Render > New > Blueprint > select this repository. See grades_dapp/README.md, "Deploy on Render".
+#
+# If Render changes a service URL (name already taken), update NODE_URLS in the
+# "grades-dapp" environment group with the real URLs.
+
+envVarGroups:
+  - name: grades-dapp
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: NODE_URLS
+        value: >-
+          teacher=https://grades-teacher-melamine.onrender.com,mohamed_elamine=https://grades-elamine-melamine.onrender.com,sami=https://grades-sami-melamine.onrender.com,registrar=https://grades-registrar-melamine.onrender.com,dean=https://grades-dean-melamine.onrender.com
+
+services:
+  - type: web
+    name: grades-teacher-melamine
+    runtime: python
+    plan: free
+    rootDir: grades_dapp
+    buildCommand: pip install -r requirements.txt
+    startCommand: python node.py
+    healthCheckPath: /status
+    envVars:
+      - fromGroup: grades-dapp
+      - key: ACTOR
+        value: teacher
+      - key: PRIVATE_KEY_B64
+        sync: false
+      - key: ACTOR_PASSWORD
+        sync: false
+
+  - type: web
+    name: grades-elamine-melamine
+    runtime: python
+    plan: free
+    rootDir: grades_dapp
+    buildCommand: pip install -r requirements.txt
+    startCommand: python node.py
+    healthCheckPath: /status
+    envVars:
+      - fromGroup: grades-dapp
+      - key: ACTOR
+        value: mohamed_elamine
+      - key: PRIVATE_KEY_B64
+        sync: false
+      - key: ACTOR_PASSWORD
+        sync: false
+
+  - type: web
+    name: grades-sami-melamine
+    runtime: python
+    plan: free
+    rootDir: grades_dapp
+    buildCommand: pip install -r requirements.txt
+    startCommand: python node.py
+    healthCheckPath: /status
+    envVars:
+      - fromGroup: grades-dapp
+      - key: ACTOR
+        value: sami
+      - key: PRIVATE_KEY_B64
+        sync: false
+      - key: ACTOR_PASSWORD
+        sync: false
+
+  - type: web
+    name: grades-registrar-melamine
+    runtime: python
+    plan: free
+    rootDir: grades_dapp
+    buildCommand: pip install -r requirements.txt
+    startCommand: python node.py
+    healthCheckPath: /status
+    envVars:
+      - fromGroup: grades-dapp
+      - key: ACTOR
+        value: registrar
+      - key: PRIVATE_KEY_B64
+        sync: false
+      - key: ACTOR_PASSWORD
+        sync: false
+
+  - type: web
+    name: grades-dean-melamine
+    runtime: python
+    plan: free
+    rootDir: grades_dapp
+    buildCommand: pip install -r requirements.txt
+    startCommand: python node.py
+    healthCheckPath: /status
+    envVars:
+      - fromGroup: grades-dapp
+      - key: ACTOR
+        value: dean
+      - key: PRIVATE_KEY_B64
+        sync: false
+      - key: ACTOR_PASSWORD
+        sync: false

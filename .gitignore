@@ -27,3 +27,11 @@ lab5/cles/*.pem
 
 # Submission: keep the zips, not the unzipped copies of the lab folders
 submission/*/
+
+# Grades DApp: saved blockchains of the nodes
+grades_dapp/data/
+
+# Grades DApp: public keys are shared (needed by every node), secrets never
+!grades_dapp/keys/*_public.pem
+grades_dapp/render_secrets.txt
+grades_dapp/keys/*_private.pem
