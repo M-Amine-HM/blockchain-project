@@ -195,6 +195,9 @@ def render(node):
         for ts, kind, text in events)
     pending_text = (f"{len(pending)} grade(s) waiting for a block" + (" &middot; mining..." if mining else "")
                     if pending else "none")
+    # the blocks themselves are shown only to the teacher and the registrar
+    chain_section = ("" if node.role in ("student", "dean") else
+                     f'<section class="card"><h2>My copy of the blockchain</h2>{explorer(node, blocks, report)}</section>')
 
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <title>{e(info['name'])} - Grades DApp</title><style>{CSS}</style></head><body>
@@ -214,7 +217,7 @@ def render(node):
     <section class="card"><h2>Node activity</h2><ul class="events">{event_items}</ul></section>
   </aside>
 </div>
-<section class="card"><h2>My copy of the blockchain</h2>{explorer(node, blocks, report)}</section>
+{chain_section}
 {tests_section(node, grades)}
 <script>
 const VERSION = {version};
